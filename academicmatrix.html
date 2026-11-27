@@ -1,0 +1,121 @@
+<!doctype html>
+<!--
+  School: University of Technology Jamaica
+  Course: CIT2011 - Web Programming | Group Project
+  Module: Academic Matrix (administrator grade grid)
+  Group Members:
+    1. Junior Hutchinson (ID: 2000375) - Student 1 (Lab: Thursday 6:00PM)
+    2. Shevonne Dixon (ID: 2304771) - Student 3 (Lab: Thursday 6:00PM)
+    3. Candeece Garrick (ID: 2409063) - Student 2 (Lab: Thursday 6:00PM)
+    4. James Kerr (ID: 2304758) - Student 4 (Lab: Thursday 6:00PM)
+    5. Toni-Ann Taylor (ID: 190110) - Student 5 (Lab: Thursday 6:00PM)
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Academic matrix for the Mona High School administrator portal" />
+  <title>Mona High School · Academic Matrix</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sideDrawer" aria-label="Administrator navigation">
+      <div class="brand">
+        <span class="brand-mark">MH</span>
+        <span>
+          <strong id="brandName">Mona High School</strong>
+          <small>School Portal</small>
+        </span>
+      </div>
+
+      <button type="button" class="mobile-close" id="drawerCloseBtn" aria-label="Close navigation">×</button>
+
+      <nav class="nav-list">
+        <a class="nav-link" href="admin.html"><span>▤</span> Student Registry</a>
+        <a class="nav-link active" href="academicmatrix.html" aria-current="page"><span>✎</span> Academic Matrix</a>
+        <a class="nav-link" href="financialledger.html"><span>$</span> Financial Ledger</a>
+        <a class="nav-link" href="teacher.html"><span>✎</span> Teacher Portal</a>
+      </nav>
+
+      <div class="student-badge">
+        <span class="avatar">S4</span>
+        <div>
+          <strong>Student 4</strong>
+          <small>Academic Matrix</small>
+        </div>
+      </div>
+    </aside>
+
+    <div class="overlay" id="drawerScrim"></div>
+
+    <main class="main-content">
+
+      <!-- Top bar -->
+      <header class="topbar">
+        <button type="button" class="menu-button" id="drawerOpenBtn" aria-label="Open navigation">☰</button>
+        <div class="crumb">
+          <span>Administrator</span>
+          <b>/</b>
+          <strong>Academic Matrix</strong>
+        </div>
+        <div class="top-actions">
+          <span class="save-state" id="syncStatus">● All changes saved</span>
+        </div>
+      </header>
+
+      <!-- Academic matrix -->
+      <section class="page-section active" id="grades">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">ACADEMIC RECORDS</p>
+            <h1>Academic matrix</h1>
+            <p class="muted">Upload and manage standardized grades for each student and subject.</p>
+          </div>
+        </div>
+
+        <form id="gradeForm" class="panel">
+          <div class="form-grid">
+            <label for="gradestudentSelect">Student
+              <select id="gradestudentSelect" required>
+                <option value="">Select a student</option>
+              </select>
+            </label>
+            <label for="subjectSelect">Subject
+              <select id="subjectSelect" required>
+                <option value="">Select a subject</option>
+              </select>
+            </label>
+            <label for="gScore">Score (0-100)
+              <input type="number" id="gScore" min="0" max="100" step="1" required />
+            </label>
+          </div>
+          <div class="form-actions">
+            <span class="muted" id="gradeNote"></span>
+            <button class="primary-button" type="submit">Save grade</button>
+          </div>
+        </form>
+
+        <div class="table-panel" style="margin-top: 1.25rem;">
+          <div class="table-wrap">
+            <table>
+              <thead id="gradeHead"></thead>
+              <tbody id="gradeRows"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <div class="toast" id="toastBox" role="status" aria-live="polite"></div>
+
+  <!-- Order matters: shared helpers first, then this page's script -->
+  <script src="script.js"></script>
+  <script>if (typeof guard === 'function') guard(['Administrator']);</script>
+  <script src="academicmatrix.js"></script>
+</body>
+</html>

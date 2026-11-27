@@ -1,0 +1,314 @@
+<!doctype html>
+<!--
+  School: University of Technology Jamaica
+  Course: CIT2011 - Web Programming | Group Project (Student 1: UI/UX & Core Master Layout Architect)
+  Group Members:
+    1. Junior Hutchinson (ID: 2000375) - Student 1 (Lab: Thursday 6:00PM)
+    2. Shevonne Dixon (ID: 2304771) - Student 3 (Lab: Thursday 6:00PM)
+    3. Candeece Garrick (ID: 2409063) - Student 2 (Lab: Thursday 6:00PM)
+    4. James Kerr (ID: 2304758) - Student 4 (Lab: Thursday 6:00PM)
+    5. Toni-Ann Taylor (ID: 190110) - Student 5 (Lab: Thursday 6:00PM)
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Teacher Panelfor the Mona High School administrator portal" />
+  <title>Mona High School · Teacher Panel</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sideDrawer" aria-label="Administrator navigation">
+      <div class="brand">
+        <span class="brand-mark">MH</span>
+        <span>
+          <a href="index.html" style="color: inherit; text-decoration: none;"><strong>Mona High School</strong></a>
+          <small>School Portal</small>
+        </span>
+      </div>
+
+      <button type="button" class="mobile-close" id="drawerCloseBtn" aria-label="Close navigation">×</button>
+
+      <nav class="nav-list">
+        <a class="nav-link" href="admin.html"><span>▤</span> Student Registry</a>
+        <a class="nav-link " href="academicmatrix.html" aria-current="page"><span>✎</span> Academic Matrix</a>
+        <a class="nav-link" href="financialledger.html"><span>$</span> Financial Ledger</a>
+        <a class="nav-link active" href="teacher.html" aria-current="page"><span>✎</span> Teacher Portal</a>
+      </nav>
+
+      <div class="student-badge">
+        <span class="avatar">S4</span>
+        <div>
+          <strong>Student 4</strong>
+          <small>Teacher Panel</small>
+        </div>
+      </div>
+    </aside>
+
+    <div class="overlay" id="drawerScrim"></div>
+
+    <main class="main-content">
+
+      <!-- Top bar -->
+      <header class="topbar">
+        <button type="button" class="menu-button" id="drawerOpenBtn" aria-label="Open navigation">☰</button>
+        <div class="crumb">
+          <span>Teacher</span>
+          <b>/</b>
+          <strong>Teacher Panel</strong>
+        </div>
+        <div class="top-actions">
+          <span class="save-state" id="syncStatus">● All changes saved</span>
+        </div>
+      </header>
+
+      <section class="page-section active" id="matrix">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">ACADEMIC RECORDS</p>
+            <h1>Teacher Panel</h1>
+            <p class="muted">Pick a subject, enter grades for every student, then print a report card.</p>
+          </div>
+        </div>
+
+        <!-- Step 1 -->
+        <section class="panel" id="step1">
+          <h2>Step 1: Choose a subject</h2>
+          <div class="form-grid">
+            <label for="subject">Subject
+              <select id="subject">
+                <option value="">-- Select subject --</option>
+              </select>
+            </label>
+          </div>
+          <div class="form-actions">
+            <span></span>
+            <button type="button" class="primary-button" id="continueBtn">Continue</button>
+          </div>
+        </section>
+
+        <!-- Step 2 -->
+        <section class="panel" id="step2" style="margin-top: 1.25rem;" hidden>
+          <h2>Step 2: Enter grades for <span id="subName"></span></h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Student</th><th>ID</th><th>Score (0-100)</th><th></th></tr>
+              </thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+          <div class="form-actions">
+            <span class="muted" id="saveNote"></span>
+            <button type="button" class="primary-button" id="saveAllBtn">Save all grades</button>
+          </div>
+        </section>
+
+        <!-- Step 3 -->
+        <section class="panel" id="step3" style="margin-top: 1.25rem;" hidden>
+          <h2>Step 3: Report card</h2>
+          <div id="card"></div>
+        </section>
+      </section>
+
+    </main>
+  </div>
+
+  <div class="toast" id="toastBox" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      // Administrators and teachers may both use this page
+      if (typeof guard === 'function') guard(['Administrator', 'Teacher']);
+
+      /* ===== Helpers ===== */
+      const pick = id => document.getElementById(id);
+
+      const subjectList = typeof SUBJECTS !== 'undefined' && Array.isArray(SUBJECTS) ? SUBJECTS : [];
+      const schoolTitle = typeof SCHOOL !== 'undefined' ? SCHOOL : 'Mona High School';
+
+      const sanitize = value =>
+        String(value ?? '').replace(/[&<>'"]/g, ch => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#039;', '"': '&quot;'
+        }[ch]));
+
+      const nameOf = s => s.name || `${s.firstName || ''} ${s.lastName || ''}`.trim() || s.studentId;
+
+      // Always read through getData so every page sees the same stored data
+      function listStudents() {
+        const stored = getData('students');
+        return (Array.isArray(stored) ? stored : []).filter(s => s && s.studentId);
+      }
+
+      function listGrades() {
+        const stored = getData('grades');
+        return Array.isArray(stored) ? stored : [];
+      }
+
+      let chosenSubject = '';
+      let toastTimerId = null;
+
+      function flashToast(message) {
+        const toastEl = pick('toastBox');
+        toastEl.textContent = message;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimerId);
+        toastTimerId = setTimeout(() => toastEl.classList.remove('show'), 2400);
+      }
+
+      /* ===== Step 1: subject picker ===== */
+      function fillSubjectPicker() {
+        const select = pick('subject');
+        subjectList.forEach(subjectName => {
+          const option = document.createElement('option');
+          option.value = subjectName;
+          option.textContent = subjectName;
+          select.appendChild(option);
+        });
+      }
+
+      /* ===== Step 2: grade entry ===== */
+      function showStudentRows() {
+        chosenSubject = pick('subject').value;
+        if (!chosenSubject) {
+          flashToast('Please select a subject first.');
+          return;
+        }
+
+        const students = listStudents();
+        const grades = listGrades();
+        pick('subName').textContent = chosenSubject;
+
+        pick('rows').innerHTML = students.length
+          ? students.map(student => {
+              const found = grades.find(g => g.studentId === student.studentId && g.subject === chosenSubject);
+              return `<tr>
+                <td>${sanitize(nameOf(student))}</td>
+                <td>${sanitize(student.studentId)}</td>
+                <td><input type="number" min="0" max="100" step="any"
+                    data-id="${sanitize(student.studentId)}" value="${found ? sanitize(found.score) : ''}"
+                    aria-label="Score for ${sanitize(nameOf(student))}"></td>
+                <td><button type="button" class="ghost-button" data-report="${sanitize(student.studentId)}">Report card</button></td>
+              </tr>`;
+            }).join('')
+          : '<tr><td colspan="4" class="empty-state">No students yet. Add some in the Student Registry first.</td></tr>';
+
+        pick('saveNote').textContent = '';
+        pick('step2').hidden = false;
+      }
+
+      function saveAllGrades() {
+        const inputs = [...document.querySelectorAll('#rows input[data-id]')].filter(input => input.value !== '');
+
+        // Check every score before writing anything
+        const badInput = inputs.find(input => {
+          const score = Number(input.value);
+          return !Number.isFinite(score) || score < 0 || score > 100;
+        });
+        if (badInput) {
+          badInput.focus();
+          flashToast('Scores must be between 0 and 100.');
+          return;
+        }
+
+        const grades = listGrades();
+
+        inputs.forEach(input => {
+          const score = Number(input.value);
+          const existing = grades.find(g => g.studentId === input.dataset.id && g.subject === chosenSubject);
+
+          if (existing) existing.score = score;
+          else grades.push({ studentId: input.dataset.id, subject: chosenSubject, score });
+        });
+
+        saveData('grades', grades);
+        pick('saveNote').textContent = 'Grades saved.';
+        pick('syncStatus').textContent = '● All changes saved';
+        flashToast('Grades saved.');
+      }
+
+      /* ===== Step 3: report card ===== */
+      // Average of every score a student has, or null when there are none
+      function averageFor(studentId) {
+        const own = listGrades().filter(g => g.studentId === studentId);
+        if (!own.length) return null;
+
+        const total = own.reduce((sum, g) => sum + Number(g.score), 0);
+        return Math.round((total / own.length) * 100) / 100;
+      }
+
+      // Convert a numeric score to a letter grade
+      function letterFor(score) {
+        if (score >= 90) return 'A';
+        if (score >= 80) return 'B';
+        if (score >= 70) return 'C';
+        if (score >= 60) return 'D';
+        return 'F';
+      }
+
+      function drawReportCard(studentId) {
+        const student = listStudents().find(s => s.studentId === studentId);
+        if (!student) return;
+
+        const own = listGrades().filter(g => g.studentId === studentId);
+        const avg = averageFor(studentId);
+
+        const subjectRows = subjectList.map(subjectName => {
+          const found = own.find(g => g.subject === subjectName);
+          return `<tr>
+            <td>${sanitize(subjectName)}</td>
+            <td>${found ? sanitize(found.score) : '-'}</td>
+            <td>${found ? letterFor(found.score) : '-'}</td>
+          </tr>`;
+        }).join('');
+
+        pick('card').innerHTML = `
+          <h3>${sanitize(schoolTitle)} - Report Card</h3>
+          <p><b>${sanitize(nameOf(student))}</b> | ID: ${sanitize(student.studentId)} | ${sanitize(student.semester || '-')}</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Subject</th><th>Score</th><th>Grade</th></tr></thead>
+              <tbody>${subjectRows}</tbody>
+            </table>
+          </div>
+          <p><b>Average:</b> ${avg === null ? '-' : `${avg}% (${letterFor(avg)})`}</p>
+          <button type="button" class="primary-button" id="printCardBtn">Print</button>`;
+
+        pick('step3').hidden = false;
+        pick('step3').scrollIntoView();
+      }
+
+      /* ===== Event listeners ===== */
+      pick('continueBtn').addEventListener('click', showStudentRows);
+      pick('saveAllBtn').addEventListener('click', saveAllGrades);
+
+      pick('rows').addEventListener('click', evt => {
+        const reportBtn = evt.target.closest('[data-report]');
+        if (reportBtn) drawReportCard(reportBtn.dataset.report);
+      });
+
+      pick('card').addEventListener('click', evt => {
+        if (evt.target.id === 'printCardBtn') window.print();
+      });
+
+      // Mobile sidebar drawer
+      function setDrawer(isOpen) {
+        pick('sideDrawer').classList.toggle('open', isOpen);
+        pick('drawerScrim').classList.toggle('show', isOpen);
+      }
+      pick('drawerOpenBtn').addEventListener('click', () => setDrawer(true));
+      pick('drawerCloseBtn').addEventListener('click', () => setDrawer(false));
+      pick('drawerScrim').addEventListener('click', () => setDrawer(false));
+
+      /* ===== Start-up ===== */
+      fillSubjectPicker();
+    })();
+  </script>
+</body>
+</html>

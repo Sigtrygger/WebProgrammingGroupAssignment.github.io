@@ -1,0 +1,111 @@
+<!--
+  School: University of Technology Jamaica
+  Course: CIT2011 - Web Programming | Group Project (Student 1: UI/UX & Core Master Layout Architect)
+  Group Members:
+    1. Junior Hutchinson (ID: 2000375) - Student 1 (Lab: Thursday 6:00PM)
+    2. Shevonne Dixon (ID: 2304771) - Student 3 (Lab: Thursday 6:00PM)
+    3. Candeece Garrick (ID: 2409063) - Student 2 (Lab: Thursday 6:00PM)
+    4. James Kerr (ID: 2304758) - Student 4 (Lab: Thursday 6:00PM)
+    5. Toni-Ann Taylor (ID: 190110) - Student 5 (Lab: Thursday 6:00PM)
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mona High School | About Us</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<style> body {  background-image: url("monahigh.jpg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  background-attachment: fixed;
+  }</style>
+<body>
+  <header>
+    <div class="nav-bar">
+      <a href="index.html" class="brand">
+        <div class="crest">MHS</div>
+        <div>
+          <span>Mona High School</span>
+          <small>2 Mona Road, Kingston 6, Jamaica</small>
+        </div>
+      </a>
+      <nav aria-label="Main Navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html" class="active">About Us</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="index.html#portal-login">Portal Login</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="grid-2">
+      <article class="card">
+        <h2>Our History</h2>
+        <p>Established in 1979 at 2 Mona Road in Kingston 6, Mona High School serves students across St. Andrew under the motto <em>"To Learn, To Love, To Serve"</em> </p>
+      </article>
+      <article class="card">
+        <h2>Landmark Accomplishments</h2>
+        <ul>
+          <li>Strong CSEC results across Information Technology, Mathematics, and the Sciences.</li>
+          <li>Sixth Form CAPE programmes supporting university readiness.</li>
+          <li>Regional recognition in athletics, debating, and STEM exhibitions.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="card">
+      <h2>Master Faculty &amp; Subject Directory</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Teacher Name</th>
+              <th>Department</th>
+              <th>Assigned Academic Subjects</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Ms. Marcia Campbell</td>
+              <td>Computing &amp; Business</td>
+              <td>Information Technology, EDPM</td>
+            </tr>
+            <tr>
+              <td>Mr. Devon Reid</td>
+              <td>Mathematics</td>
+              <td>CSEC Mathematics, Additional Mathematics</td>
+            </tr>
+            <tr>
+              <td>Mrs. Camille Brown-Clarke</td>
+              <td>Languages</td>
+              <td>English Language, English Literature</td>
+            </tr>
+            <tr>
+              <td>Mr. Andre Thompson</td>
+              <td>Natural Sciences</td>
+              <td>Chemistry, Integrated Science, Biology</td>
+            </tr>
+            <tr>
+              <td>Ms. Shanice Gordon</td>
+              <td>Humanities</td>
+              <td>Social Studies, Principles of Business, Caribbean History</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Mona High School | 2 Mona Road, Kingston 6, St. Andrew, Jamaica</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

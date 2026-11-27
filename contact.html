@@ -1,0 +1,92 @@
+<!--
+  School: University of Technology Jamaica
+  Course: CIT2011 - Web Programming | Group Project (Student 1: UI/UX & Core Master Layout Architect)
+  Group Members:
+    1. Junior Hutchinson (ID: 2000375) - Student 1 (Lab: Thursday 6:00PM)
+    2. Shevonne Dixon (ID: 2304771) - Student 3 (Lab: Thursday 6:00PM)
+    3. Candeece Garrick (ID: 2409063) - Student 2 (Lab: Thursday 6:00PM)
+    4. James Kerr (ID: 2304758) - Student 4 (Lab: Thursday 6:00PM)
+    5. Toni-Ann Taylor (ID: 190110) - Student 5 (Lab: Thursday 6:00PM)
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mona High School | Contact Us</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<style> body {  background-image: url("monahigh.jpg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  background-attachment: fixed;
+  }</style>
+<body>
+  <header>
+    <div class="nav-bar">
+      <a href="index.html" class="brand">
+        <div class="crest">MHS</div>
+        <div>
+          <span>Mona High School</span>
+          <small>2 Mona Road, Kingston 6, Jamaica</small>
+        </div>
+      </a>
+      <nav aria-label="Main Navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html" class="active">Contact Us</a></li>
+          <li><a href="index.html#portal-login">Portal Login</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="grid-2">
+      <article class="card">
+        <h2>Campus &amp; Administrative Office</h2>
+        <p><strong>Address:</strong> 2 Mona Road, Kingston 6, St. Andrew, Jamaica</p>
+        <p><strong>Telephone:</strong> (876) 927-1234 / (876) 977-5678</p>
+        <p><strong>Email:</strong> admin@monahigh.edu.jm</p>
+        <p><strong>Office Hours:</strong> Monday – Friday, 7:30 AM – 4:00 PM</p>
+      </article>
+
+      <article class="card">
+        <h2>Send a Message</h2>
+        <form id="contactForm">
+          <label for="senderName">Full Name</label>
+          <input type="text" id="senderName" name="senderName" pattern="[A-Za-z\s'-]{2,50}" title="Letters, spaces, hyphens, or apostrophes only (2-50 characters)" required>
+
+          <label for="senderEmail">Email Address</label>
+          <input type="email" id="senderEmail" name="senderEmail" placeholder="name@example.com" required>
+
+          <label for="senderPhone">Jamaican Contact Number (876/658)</label>
+          <input type="tel" id="senderPhone" name="senderPhone" pattern="^(876|658)[-\s]?\d{3}[-\s]?\d{4}$" placeholder="876-555-0199" title="Enter a valid 10-digit Jamaican number starting with 876 or 658" required>
+
+          <label for="inquiryTopic">Inquiry Category</label>
+          <select id="inquiryTopic" name="inquiryTopic" required>
+            <option value="">-- Select Department --</option>
+            <option value="admissions">Admissions &amp; Transfers</option>
+            <option value="academics">Academic Records &amp; Transcripts</option>
+            <option value="bursary">Bursary &amp; Tuition</option>
+          </select>
+
+          <label for="messageBody">Message</label>
+          <textarea id="messageBody" name="messageBody" rows="4" minlength="10" maxlength="500" required></textarea>
+
+          <button type="submit" class="btn">Dispatch Message</button>
+          <p id="contactMsg" class="status-msg" aria-live="polite"></p>
+        </form>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Mona High School | 2 Mona Road, Kingston 6, St. Andrew, Jamaica</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

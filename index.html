@@ -1,0 +1,90 @@
+<!--
+  School: University of Technology Jamaica
+  Course: CIT2011 - Web Programming | Group Project (Student 1: UI/UX & Core Master Layout Architect)
+  Group Members:
+    1. Junior Hutchinson (ID: 2000375) - Student 1 (Lab: Thursday 6:00PM)
+    2. Shevonne Dixon (ID: 2304771) - Student 3 (Lab: Thursday 6:00PM)
+    3. Candeece Garrick (ID: 2409063) - Student 2 (Lab: Thursday 6:00PM)
+    4. James Kerr (ID: 2304758) - Student 4 (Lab: Thursday 6:00PM)
+    5. Toni-Ann Taylor (ID: 190110) - Student 5 (Lab: Thursday 6:00PM)
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mona High School | School Portal - Home</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<style> body {  background-image: url("monahigh.jpg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  background-attachment: fixed;
+  }</style>
+<body>
+  <header>
+    <div class="nav-bar">
+      <a href="index.html" class="brand">
+        <div class="crest">MHS</div>
+        <div>
+          <span>Mona High School</span>
+          <small>2 Mona Road, Kingston 6, Jamaica</small>
+        </div>
+      </a>
+      <nav aria-label="Main Navigation">
+        <ul>
+          <li><a href="index.html" class="active">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="#portal-login">Portal Login</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <h1 style="color: rgba(255, 255, 255);">Welcome to the Mona High School Academic Portal</h1>
+        <p>"To learn, To Love, To Serve" — Unified access to academic records, grade reporting, and tuition tracking.</p>
+        <a href="about.html" class="btn">Explore Faculty &amp; History</a>
+      </div>
+
+      <div class="card" id="portal-login" style="color: var(--text);">
+        <h2>Portal Sign In</h2>
+        <form id="loginForm">
+          <label for="user">Username</label>
+          <input type="text" id="user" name="user" placeholder="e.g. admin1 or teacher1 or user1" required>
+
+          <label for="pass">Password</label>
+          <input type="password" id="pass" name="pass" placeholder="Enter password" required>
+
+          <button type="submit" class="btn btn-primary">Sign In</button>
+          <p id="loginMsg" class="status-msg" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+    <section class="grid-3">
+      <article class="card">
+        <h3>Administration</h3>
+        <p>Manage student cohort registrations, standardized grade matrices, and real-time tuition balances.</p>
+      </article>
+      <article class="card">
+        <h3>Faculty &amp; Teachers</h3>
+        <p>Filter assigned subjects, upload batch assessment grades, and generate student report cards.</p>
+      </article>
+      <article class="card">
+        <h3>Admissions &amp; Community</h3>
+        <p>Serving Kingston 6 with academic discipline, co-curricular excellence, and holistic growth.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Mona High School | 2 Mona Road, Kingston 6, St. Andrew, Jamaica</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

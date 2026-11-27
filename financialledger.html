@@ -1,0 +1,195 @@
+<!doctype html>
+<!--
+  School: University of Technology Jamaica
+  Course: CIT2011 - Web Programming | Group Project (Student 1: UI/UX & Core Master Layout Architect)
+  Group Members:
+    1. Junior Hutchinson (ID: 2000375) - Student 1 (Lab: Thursday 6:00PM)
+    2. Shevonne Dixon (ID: 2304771) - Student 3 (Lab: Thursday 6:00PM)
+    3. Candeece Garrick (ID: 2409063) - Student 2 (Lab: Thursday 6:00PM)
+    4. James Kerr (ID: 2304758) - Student 4 (Lab: Thursday 6:00PM)
+    5. Toni-Ann Taylor (ID: 190110) - Student 5 (Lab: Thursday 6:00PM)
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Financial ledger for the Mona High School administrator portal" />
+  <title>Mona High School · Financial Ledger</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sideDrawer" aria-label="Administrator navigation">
+      <div class="brand">
+        <span class="brand-mark">MH</span>
+        <span>
+          <a href="index.html" style="color: inherit; text-decoration: none;"><strong>Mona High School</strong></a>
+          <small>School Portal</small>
+        </span>
+      </div>
+
+      <button type="button" class="mobile-close" id="drawerCloseBtn" aria-label="Close navigation">×</button>
+
+      <nav class="nav-list">
+        <a class="nav-link" href="admin.html"><span>▤</span> Student Registry</a>
+        <a class="nav-link" href="academicmatrix.html"><span>✎</span> Academic Matrix</a>
+        <a class="nav-link active" href="financialledger.html" aria-current="page"><span>$</span> Financial Ledger</a>
+        <a class="nav-link" href="teacher.html"><span>✎</span> Teacher Portal</a>
+      </nav>
+
+      <div class="student-badge">
+        <span class="avatar">S5</span>
+        <div>
+          <strong>Student 5</strong>
+          <small>Financial Ledger</small>
+        </div>
+      </div>
+    </aside>
+
+    <div class="overlay" id="drawerScrim"></div>
+
+    <main class="main-content">
+
+      <!-- Top bar -->
+      <header class="topbar">
+        <button type="button" class="menu-button" id="drawerOpenBtn" aria-label="Open navigation">☰</button>
+        <div class="crumb">
+          <span>Administrator</span>
+          <b>/</b>
+          <strong>Financial Ledger</strong>
+        </div>
+      </header>
+
+      <!-- Financial ledger -->
+      <section class="page-section active" id="ledger">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">FINANCE</p>
+            <h1>Financial ledger</h1>
+            <p class="muted">Track tuition, record payments, and monitor account statuses.</p>
+          </div>
+        </div>
+
+        <!-- Live summary cards -->
+        <section class="summary-cards" aria-label="Financial summary">
+          <article class="summary-card">
+            <h3>Total Billed</h3>
+            <p id="cardBilled" class="summary-value">$0.00</p>
+          </article>
+          <article class="summary-card" id="cardCollectedWrap">
+            <h3>Total Collected</h3>
+            <p id="cardCollected" class="summary-value">$0.00</p>
+          </article>
+          <article class="summary-card">
+            <h3>Total Outstanding</h3>
+            <p id="cardOutstanding" class="summary-value">$0.00</p>
+          </article>
+          <article class="summary-card">
+            <h3>Collection Rate</h3>
+            <p id="cardRate" class="summary-value">0.0%</p>
+            <div class="progress" role="progressbar" aria-label="Collection rate"
+                 aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div id="rateBar" class="progress-fill"></div>
+            </div>
+          </article>
+        </section>
+
+        <!-- Filters -->
+        <section class="ledger-controls no-print" aria-label="Ledger filters">
+          <label for="searchInput">Search
+            <input id="searchInput" type="search" placeholder="Student ID or name">
+          </label>
+          <label for="statusFilter">Status
+            <select id="statusFilter">
+              <option value="all">All</option>
+              <option value="Paid">Paid</option>
+              <option value="Pending">Pending</option>
+              <option value="Outstanding">Outstanding</option>
+            </select>
+          </label>
+          <label for="yearFilter">Academic Year
+            <select id="yearFilter">
+              <option value="all">All</option>
+            </select>
+          </label>
+        </section>
+
+        <!-- Ledger table -->
+        <section aria-label="Ledger records">
+          <div class="table-scroll">
+            <table class="ledger-table">
+              <caption class="visually-hidden">Student tuition ledger</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Student ID</th>
+                  <th scope="col">Name</th>
+                  <th scope="col">Year</th>
+                  <th scope="col">Tuition</th>
+                  <th scope="col">Paid</th>
+                  <th scope="col">Balance</th>
+                  <th scope="col">Due Date</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Action</th>
+                </tr>
+              </thead>
+              <tbody id="ledgerBody"></tbody>
+            </table>
+          </div>
+          <p id="emptyMessage" hidden>No financial records match the current filters.</p>
+        </section>
+
+        <!-- Payment dialog (native HTML5 <dialog>) -->
+        <dialog id="paymentDialog" class="payment-dialog" aria-labelledby="dialogTitle">
+          <form id="paymentForm" novalidate>
+            <h3 id="dialogTitle">Record Payment</h3>
+            <p id="paymentStudentInfo" class="dialog-subtitle"></p>
+
+            <div class="field">
+              <label for="paymentAmount">Amount (JMD)</label>
+              <input id="paymentAmount" name="amount" type="text" inputmode="decimal"
+                     pattern="\d+(\.\d{1,2})?" required aria-describedby="errorAmount">
+              <span class="error" id="errorAmount" aria-live="polite"></span>
+            </div>
+
+            <div class="field">
+              <label for="paymentMethod">Payment Method</label>
+              <select id="paymentMethod" name="method" required aria-describedby="errorMethod">
+                <option value="">— Select —</option>
+                <option value="Cash">Cash</option>
+                <option value="Bank Transfer">Bank Transfer</option>
+                <option value="Cheque">Cheque</option>
+                <option value="Card">Card</option>
+              </select>
+              <span class="error" id="errorMethod" aria-live="polite"></span>
+            </div>
+
+            <div class="field">
+              <label for="paymentReference">Reference</label>
+              <input id="paymentReference" name="reference" type="text"
+                     pattern="[A-Za-z0-9\-]{4,20}" maxlength="20" required
+                     placeholder="e.g. BT-88921" aria-describedby="errorReference">
+              <span class="error" id="errorReference" aria-live="polite"></span>
+            </div>
+
+            <p class="error" id="paymentFormError" aria-live="polite"></p>
+
+            <div class="dialog-actions">
+              <button type="button" id="cancelPayment" class="btn btn-secondary">Cancel</button>
+              <button type="submit" id="savePayment" class="btn">Save Payment</button>
+            </div>
+          </form>
+        </dialog>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Order matters: shared helpers first, then the page scripts (each loaded once) -->
+  <script src="script.js"></script>
+  <script>if (typeof guard === 'function') guard(['Administrator']);</script>
+  <script src="reporting.js" defer></script>
+  <script src="finance.js" defer></script>
+</body>
+</html>

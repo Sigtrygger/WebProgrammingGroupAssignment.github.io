@@ -1,0 +1,103 @@
+<!doctype html>
+<!--
+  School: University of Technology Jamaica
+  Course: CIT2011 - Web Programming | Group Project
+  Module: Financial Ledger (standalone administrator page)
+  Group Members:
+    1. Junior Hutchinson (ID: 2000375) - Student 1 (Lab: Thursday 6:00PM)
+    2. Shevonne Dixon (ID: 2304771) - Student 3 (Lab: Thursday 6:00PM)
+    3. Candeece Garrick (ID: 2409063) - Student 2 (Lab: Thursday 6:00PM)
+    4. James Kerr (ID: 2304758) - Student 4 (Lab: Thursday 6:00PM)
+    5. Toni-Ann Taylor (ID: 190110) - Student 5 (Lab: Thursday 6:00PM)
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Financial report for the Mona High School administrator portal" />
+  <title>Mona High School · Financial Report</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sideDrawer" aria-label="Administrator navigation">
+      <div class="brand">
+        <span class="brand-mark">MH</span>
+        <span>
+          <strong id="brandName">Mona High School</strong>
+          <small>School Portal</small>
+        </span>
+      </div>
+
+      <button type="button" class="mobile-close" id="drawerCloseBtn" aria-label="Close navigation">×</button>
+
+      <div class="student-badge">
+        <span class="avatar">S5</span>
+        <div>
+          <strong>Student 5</strong>
+          <small>Financial Report</small>
+        </div>
+      </div>
+    </aside>
+
+  <div class="overlay" id="drawerScrim"></div>
+
+    <main class="main-content">
+      
+        <h1>Reporting Platform</h1>
+        <p>Generate and print read-only financial and academic reports.</p>
+
+        <section class="ledger-controls no-print" aria-label="Report options">
+        <label for="reportType">Report Type
+            <select id="reportType">
+            <option value="student-statement">Student Financial Statement</option>
+            <option value="student-cross-reference">Profile, Grades &amp; Financials</option>
+            </select>
+        </label>
+
+        <div id="financialFilters" class="filter-group">
+            <label for="studentSelect">Student
+            <select id="studentSelect">
+                <option value="">— Select a student —</option>
+            </select>
+            </label>
+        </div>
+
+        <div id="cohortFilters" class="filter-group" hidden>
+            <label for="yearSelect">Academic Year
+            <select id="yearSelect">
+                <option value="all">All</option>
+            </select>
+            </label>
+            <label for="cohortStatus">Status
+            <select id="cohortStatus">
+                <option value="all">All</option>
+                <option value="Paid">Paid</option>
+                <option value="Pending">Pending</option>
+                <option value="Outstanding">Outstanding</option>
+            </select>
+            </label>
+        </div>
+
+        <div class="button-row">
+            <button type="button" id="runReportBtn" class="btn">Run Report</button>
+            <button type="button" id="printReportBtn" class="btn btn-secondary" hidden>Print</button>
+        </div>
+        </section>
+
+        <!-- All generated content is rendered here (read-only output) -->
+        <section id="reportOutput" class="report-output" aria-live="polite" aria-label="Report output">
+        <p class="report-notice">Choose a report type and press “Run Report”.</p>
+        </section>
+    </main>
+  </div>
+
+  <!-- Order matters: shared helpers first, then the page scripts (each loaded once) -->
+  <script src="script.js" defer></script>
+  <script>if (typeof guard === 'function') guard(['Administrator']);</script>
+  <script src="reporting.js" defer></script>
+  <script src="finance.js" defer></script>
+</body>
+</html>
